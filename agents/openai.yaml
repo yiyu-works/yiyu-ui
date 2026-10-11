@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yiyu UI"
+  short_description: "Product-led interface design with real browser evidence"
+  default_prompt: "Use $yiyu-ui to implement this interface and inspect real desktop and mobile screenshots."

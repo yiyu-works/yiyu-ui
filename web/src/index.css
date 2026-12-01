@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #fcfbf7;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #a1a1aa;
+  --highlight: #fde68a;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Inter", sans-serif;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.28), transparent 55%),
+    linear-gradient(to right, rgba(24, 24, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.outline-num {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(24, 24, 27, 0.14);
+}
+
+@keyframes fish-swim {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes tail-wag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(4px) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px) scale(0.9);
+    opacity: 0.25;
+  }
+}
+
+@keyframes eye-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
+}
+
+.animate-fish-swim {
+  animation: fish-swim 3.4s ease-in-out infinite;
+}
+
+.animate-tail-wag {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: tail-wag 1.4s ease-in-out infinite;
+}
+
+.animate-bubble-1 {
+  animation: bubble-rise 2.8s ease-in-out infinite;
+}
+
+.animate-bubble-2 {
+  animation: bubble-rise 3.4s ease-in-out infinite 0.7s;
+}
+
+.animate-bubble-3 {
+  animation: bubble-rise 2.5s ease-in-out infinite 1.2s;
+}
+
+.animate-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 4.5s ease-in-out infinite;
+}
+
+@keyframes skill-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes skill-scan {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(46px) translateY(-3px); }
+}
+
+@keyframes skill-progress {
+  0% { transform: scaleX(0.15); }
+  65% { transform: scaleX(1); }
+  100% { transform: scaleX(0.15); }
+}
+
+@keyframes skill-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes skill-clap {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-16deg); }
+  90% { transform: rotate(0deg); }
+}
+
+@keyframes skill-sheen {
+  0% { transform: translateX(-40px); opacity: 0; }
+  50% { opacity: 0.75; }
+  100% { transform: translateX(55px); opacity: 0; }
+}
+
+.animate-skill-float {
+  animation: skill-float 3s ease-in-out infinite;
+}
+
+.animate-skill-scan {
+  animation: skill-scan 3.4s ease-in-out infinite;
+}
+
+.animate-skill-progress {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: skill-progress 3.2s ease-in-out infinite;
+}
+
+.animate-skill-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: skill-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-skill-clap {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: skill-clap 3s ease-in-out infinite;
+}
+
+.animate-skill-sheen {
+  animation: skill-sheen 2.8s ease-in-out infinite;
+}

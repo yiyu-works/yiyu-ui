@@ -40,6 +40,17 @@
 npx skills add yiyu-works/skills
 ```
 
+## 本地运行新版交互实验室（React + Vite）
+
+完整的新版前端源码位于 [`web/`](web/) 目录，支持本地一键启动全部 6 个 AI/SaaS 交互工作台与小鱼动画卡片：
+
+```bash
+git clone https://github.com/yiyu-works/yiyu-ui.git
+cd yiyu-ui/web
+npm install
+npm run dev
+```
+
 ---
 
 <details>

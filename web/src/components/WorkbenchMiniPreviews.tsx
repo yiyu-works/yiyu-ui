@@ -67,7 +67,7 @@ export const WorkbenchMiniPreview: React.FC<{ caseId: string }> = ({ caseId }) =
         </div>
       );
 
-    /* 03 · 高转化定价与软付费墙模拟器 */
+    /* 03 · SaaS 定价与支付审核自查台 */
     case 'paywall-lab':
       return (
         <div className="w-full h-full bg-[#F7F5EE] p-3 flex flex-col justify-between">
@@ -171,20 +171,22 @@ export const WorkbenchMiniPreview: React.FC<{ caseId: string }> = ({ caseId }) =
           {/* 40% Safe Zone dashed divider */}
           <div className="absolute inset-y-0 left-[44%] border-l border-dashed border-amber-300/70" />
 
-          <div className="relative z-10 flex items-center justify-between text-[8px] font-mono">
+          <div className="relative z-10 flex items-center text-[8px] font-mono">
             <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-300/40">
               左侧 40% 暗角叠字
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-black/50 text-zinc-200">
-              纯画面无字
-            </span>
           </div>
 
-          <div className="relative z-10 max-w-[44%] space-y-1">
-            <div className="text-[10px] font-bold text-white leading-tight">
-              前端叠字零错别字
+          <div className="relative z-10 flex items-end justify-between gap-2">
+            <div className="max-w-[44%] space-y-1">
+              <div className="text-[10px] font-bold text-white leading-tight">
+                前端叠字零错别字
+              </div>
+              <div className="text-[8px] font-mono text-amber-300">&lt; 100 KB · WebP/JPG</div>
             </div>
-            <div className="text-[8px] font-mono text-amber-300">&lt; 100 KB · WebP/JPG</div>
+            <span className="px-1.5 py-0.5 rounded bg-black/55 text-zinc-200 text-[8px] font-mono backdrop-blur-xs">
+              纯画面无字
+            </span>
           </div>
         </div>
       );

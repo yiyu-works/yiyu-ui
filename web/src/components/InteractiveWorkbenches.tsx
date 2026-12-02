@@ -331,7 +331,7 @@ const StreamingWorkbench: React.FC = () => {
   );
 };
 
-/* 3. 高转化定价页与软付费墙模拟器 (yiyu-saas-landing) */
+/* 3. SaaS 定价结构与支付审核自查模拟器 (yiyu-saas-landing) */
 const PricingPaywallWorkbench: React.FC = () => {
   const [region, setRegion] = useState<'cn' | 'global'>('cn');
   const [unlocked, setUnlocked] = useState(false);
@@ -411,7 +411,7 @@ const PricingPaywallWorkbench: React.FC = () => {
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-zinc-900">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Creem / Lemon Squeezy 过审必查 4 项</span>
+            <span>Creem / Lemon Squeezy 常见审核自查 4 项（不构成过审保证）</span>
           </div>
           <ul className="space-y-2 text-xs text-zinc-600">
             {[

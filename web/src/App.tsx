@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Check,
   Copy,
   Layers,
+  Link2,
   Monitor,
   Smartphone,
   Sparkles,
@@ -28,15 +29,96 @@ import { WorkbenchMiniPreview } from './components/WorkbenchMiniPreviews';
 type MainTab = 'skills' | 'gallery';
 type CaseFilter = 'all' | UiCaseItem['category'];
 
+const DEFAULT_UI_TITLE = '一鱼 UI · YIYU® — 6 个实战 Agent Skills × 交互演示实验室';
+
+function resolveUiRouteFromLocation(): {
+  tab: MainTab;
+  skill: FlagshipSkill | null;
+  lab: UiCaseItem | null;
+} {
+  const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  const skillMatch = p.match(/^\/skill\/([a-z0-9-]+)$/i);
+  if (skillMatch) {
+    const found = FLAGSHIP_SKILLS.find((s) => s.id === skillMatch[1]);
+    if (found) return { tab: 'skills', skill: found, lab: null };
+  }
+  const labMatch = p.match(/^\/lab\/([a-z0-9-]+)$/i);
+  if (labMatch) {
+    const found = WORKBENCH_CASES.find((c) => c.id === labMatch[1]);
+    if (found) return { tab: 'gallery', skill: null, lab: found };
+  }
+  if (p === '/gallery') {
+    return { tab: 'gallery', skill: null, lab: null };
+  }
+  return { tab: 'skills', skill: null, lab: null };
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<MainTab>('skills');
+  const initialUi = resolveUiRouteFromLocation();
+  const [activeTab, setActiveTab] = useState<MainTab>(initialUi.tab);
   const [caseFilter, setCaseFilter] = useState<CaseFilter>('all');
-  const [selectedSkill, setSelectedSkill] = useState<FlagshipSkill | null>(null);
-  const [selectedCase, setSelectedCase] = useState<UiCaseItem | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<FlagshipSkill | null>(initialUi.skill);
+  const [selectedCase, setSelectedCase] = useState<UiCaseItem | null>(initialUi.lab);
   const [caseViewport, setCaseViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [modalCleanMode, setModalCleanMode] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [legalModal, setLegalModal] = useState<'terms' | 'privacy' | null>(null);
+
+  useEffect(() => {
+    if (selectedCase) {
+      document.title = `${selectedCase.title} — 一鱼 UI 实验室`;
+    } else if (selectedSkill) {
+      document.title = `${selectedSkill.title} (${selectedSkill.name}) — 一鱼 Skills`;
+    } else {
+      document.title = DEFAULT_UI_TITLE;
+    }
+  }, [selectedCase, selectedSkill]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = resolveUiRouteFromLocation();
+      setActiveTab(next.tab);
+      setSelectedSkill(next.skill);
+      setSelectedCase(next.lab);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const pushPath = (nextPath: string) => {
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+  };
+
+  const openSkillModal = (skill: FlagshipSkill) => {
+    setSelectedSkill(skill);
+    setModalCleanMode(true);
+    pushPath(`/skill/${skill.id}`);
+  };
+
+  const closeSkillModal = () => {
+    setSelectedSkill(null);
+    pushPath(activeTab === 'gallery' ? '/gallery' : '/');
+  };
+
+  const openCaseModal = (item: UiCaseItem) => {
+    setSelectedCase(item);
+    setCaseViewport('desktop');
+    pushPath(`/lab/${item.id}`);
+  };
+
+  const closeCaseModal = () => {
+    setSelectedCase(null);
+    pushPath('/gallery');
+  };
+
+  const switchMainTab = (tab: MainTab) => {
+    setActiveTab(tab);
+    setSelectedSkill(null);
+    setSelectedCase(null);
+    pushPath(tab === 'gallery' ? '/gallery' : '/');
+  };
 
   const selectedCaseIndex = selectedCase
     ? WORKBENCH_CASES.findIndex((c) => c.id === selectedCase.id)
@@ -45,7 +127,9 @@ export function App() {
   const navigateCase = (dir: -1 | 1) => {
     if (selectedCaseIndex === -1) return;
     const nextIdx = (selectedCaseIndex + dir + WORKBENCH_CASES.length) % WORKBENCH_CASES.length;
-    setSelectedCase(WORKBENCH_CASES[nextIdx]);
+    const target = WORKBENCH_CASES[nextIdx];
+    setSelectedCase(target);
+    pushPath(`/lab/${target.id}`);
   };
 
   const copy = (id: string, text: string) => {
@@ -64,7 +148,7 @@ export function App() {
       {/* Top Bar matching yiyuworks.com */}
       <header className="max-w-4xl w-full mx-auto px-6 h-16 flex items-center justify-between text-sm">
         <button
-          onClick={() => setActiveTab('skills')}
+          onClick={() => switchMainTab('skills')}
           className="inline-flex items-center gap-2 font-bold tracking-tight text-lg text-zinc-900 cursor-pointer"
         >
           <YiyuFishLogo className="w-6 h-6 text-zinc-900" />
@@ -141,7 +225,7 @@ export function App() {
         {/* Enlarged Highlighter Tab Switcher */}
         <nav className="flex flex-wrap items-center gap-8 border-b border-zinc-200/80 pb-3.5 mb-10 text-base sm:text-lg">
           <button
-            onClick={() => setActiveTab('skills')}
+            onClick={() => switchMainTab('skills')}
             className={`relative pb-1 transition-colors cursor-pointer ${
               activeTab === 'skills'
                 ? 'font-bold text-zinc-900'
@@ -155,7 +239,7 @@ export function App() {
           </button>
 
           <button
-            onClick={() => setActiveTab('gallery')}
+            onClick={() => switchMainTab('gallery')}
             className={`relative pb-1 transition-colors cursor-pointer ${
               activeTab === 'gallery'
                 ? 'font-bold text-zinc-900'
@@ -175,10 +259,7 @@ export function App() {
             {FLAGSHIP_SKILLS.map((skill) => (
               <button
                 key={skill.id}
-                onClick={() => {
-                  setSelectedSkill(skill);
-                  setModalCleanMode(true);
-                }}
+                onClick={() => openSkillModal(skill)}
                 className="group text-left rounded-3xl border border-zinc-200/90 hover:border-amber-400/90 bg-white/95 overflow-hidden shadow-[0_6px_26px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.06)] transition-all flex flex-col justify-between cursor-pointer"
               >
                 {/* Animated Fish Stage Header */}
@@ -266,14 +347,20 @@ export function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedCase(item);
-                    setCaseViewport('desktop');
-                  }}
+                  onClick={() => openCaseModal(item)}
                   className="group text-left rounded-3xl border border-zinc-200/90 bg-white/95 overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all flex flex-col cursor-pointer"
                 >
                   <div className="aspect-[16/10] bg-[#F7F5EE] overflow-hidden border-b border-zinc-200/80 relative w-full">
                     <WorkbenchMiniPreview caseId={item.id} />
+                    <span
+                      className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border backdrop-blur-xs ${
+                        item.mode === 'script'
+                          ? 'bg-amber-100/95 border-amber-300 text-amber-900'
+                          : 'bg-white/90 border-zinc-200 text-zinc-700'
+                      }`}
+                    >
+                      {item.modeLabel}
+                    </span>
                   </div>
 
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3 w-full">
@@ -371,7 +458,7 @@ export function App() {
       {selectedSkill && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
-          onClick={() => setSelectedSkill(null)}
+          onClick={closeSkillModal}
         >
           <div
             role="dialog"
@@ -380,13 +467,26 @@ export function App() {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-2xl space-y-6"
           >
-            <button
-              onClick={() => setSelectedSkill(null)}
-              aria-label="关闭弹窗"
-              className="absolute right-5 top-5 p-1.5 rounded-full text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="absolute right-5 top-5 flex items-center gap-1.5">
+              <button
+                onClick={() => copy(`share-skill-${selectedSkill.id}`, window.location.href)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-zinc-200 bg-white text-[11px] font-medium text-zinc-600 hover:text-zinc-900 cursor-pointer"
+              >
+                {copiedId === `share-skill-${selectedSkill.id}` ? (
+                  <Check className="w-3 h-3 text-emerald-600" />
+                ) : (
+                  <Link2 className="w-3 h-3" />
+                )}
+                <span>{copiedId === `share-skill-${selectedSkill.id}` ? '已复制链接' : '复制直达链接'}</span>
+              </button>
+              <button
+                onClick={closeSkillModal}
+                aria-label="关闭弹窗"
+                className="p-1.5 rounded-full text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
             {/* Modal Header */}
             <div className="space-y-2 pr-8">
@@ -529,7 +629,7 @@ export function App() {
       {selectedCase && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-black/55 backdrop-blur-xs"
-          onClick={() => setSelectedCase(null)}
+          onClick={closeCaseModal}
         >
           <div
             role="dialog"
@@ -540,14 +640,36 @@ export function App() {
           >
             {/* Modal Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-zinc-200 bg-stone-50/90 shrink-0">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span className="px-2 py-0.5 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600">
                   {selectedCase.category}
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                    selectedCase.mode === 'script'
+                      ? 'bg-amber-100 border-amber-300 text-amber-900'
+                      : 'bg-zinc-100 border-zinc-200 text-zinc-700'
+                  }`}
+                >
+                  {selectedCase.modeLabel}
                 </span>
                 <h3 className="text-base font-bold text-zinc-900">{selectedCase.title}</h3>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs">
+                <button
+                  onClick={() => copy(`share-lab-${selectedCase.id}`, window.location.href)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-900 cursor-pointer"
+                >
+                  {copiedId === `share-lab-${selectedCase.id}` ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  ) : (
+                    <Link2 className="w-3.5 h-3.5" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {copiedId === `share-lab-${selectedCase.id}` ? '已复制链接' : '复制直达链接'}
+                  </span>
+                </button>
                 <div className="flex items-center rounded-lg border border-zinc-200 bg-white p-0.5">
                   <button
                     onClick={() => setCaseViewport('desktop')}
@@ -589,7 +711,7 @@ export function App() {
                 </button>
 
                 <button
-                  onClick={() => setSelectedCase(null)}
+                  onClick={closeCaseModal}
                   aria-label="关闭案例弹窗"
                   className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer"
                 >
@@ -597,6 +719,12 @@ export function App() {
                 </button>
               </div>
             </div>
+
+            {selectedCase.runtimeNote && (
+              <div className="px-4 sm:px-5 py-2 bg-amber-50 border-b border-amber-200 text-[11px] text-amber-900 flex items-center justify-between gap-2 shrink-0">
+                <span>{selectedCase.runtimeNote}</span>
+              </div>
+            )}
 
             {/* Native Interactive Workbench Stage */}
             <div className="flex-1 min-h-0 bg-stone-200/70 p-2 sm:p-3 flex justify-center overflow-hidden">

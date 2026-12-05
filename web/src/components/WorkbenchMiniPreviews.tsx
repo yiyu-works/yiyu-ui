@@ -157,6 +157,37 @@ export const WorkbenchMiniPreview: React.FC<{ caseId: string }> = ({ caseId }) =
         </div>
       );
 
+    /* 07 · 3D 手工微缩岛实时切换台 */
+    case 'craft-3d-lab':
+      return (
+        <div className="w-full h-full bg-[#161513] p-3 relative overflow-hidden flex flex-col justify-between">
+          <img
+            src="/previews/craft-woodblock.jpg"
+            alt="一鱼海岛工坊 3D 榫卯木艺渲染预览"
+            className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35" />
+
+          <div className="relative z-10 flex items-center gap-1 text-[8px] font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-amber-300 text-zinc-900 font-bold">
+              woodblock · cardstock · papercut · clay
+            </span>
+          </div>
+
+          <div className="relative z-10 flex items-end justify-between gap-2">
+            <div className="space-y-0.5">
+              <div className="text-[10px] font-bold text-white leading-tight">
+                一鱼海岛工坊 · 真 3D 实时交互
+              </div>
+              <div className="text-[8px] font-mono text-amber-200">Three.js r187 · 48kHz BGM · MP4</div>
+            </div>
+            <span className="px-1.5 py-0.5 rounded bg-black/65 text-zinc-200 text-[8px] font-mono backdrop-blur-xs shrink-0">
+              在线可旋转
+            </span>
+          </div>
+        </div>
+      );
+
     /* 06 · 精装封面与安全区排版器 */
     case 'cover-lab':
     default:

@@ -699,6 +699,90 @@ const CoverComposerWorkbench: React.FC = () => {
   );
 };
 
+/* 7. 3D 手工微缩岛实时切换台 (yiyu-craft-3d) */
+const CRAFT_MODES = [
+  { id: 'woodblock', label: '榫卯木艺' },
+  { id: 'cardstock', label: '水彩卡纸' },
+  { id: 'papercut', label: '镂空纸雕' },
+  { id: 'clay', label: '黏土毛毡' },
+] as const;
+
+type CraftMode = (typeof CRAFT_MODES)[number]['id'];
+
+const Craft3DWorkbench: React.FC = () => {
+  const [craft, setCraft] = useState<CraftMode>('woodblock');
+  const [videoMode, setVideoMode] = useState(false);
+
+  return (
+    <div className="h-full flex flex-col gap-3 p-4 sm:p-5 bg-stone-50 overflow-y-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {CRAFT_MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => {
+                setVideoMode(false);
+                setCraft(m.id);
+              }}
+              className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                !videoMode && craft === m.id
+                  ? 'bg-zinc-900 text-white border-zinc-900'
+                  : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 text-xs">
+          <button
+            type="button"
+            onClick={() => setVideoMode((v) => !v)}
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full border font-semibold cursor-pointer transition-colors ${
+              videoMode
+                ? 'bg-zinc-900 border-zinc-900 text-amber-300'
+                : 'bg-amber-200 border-zinc-900 text-zinc-900 hover:bg-amber-300'
+            }`}
+          >
+            <Play className="w-3 h-3 fill-current" />
+            <span>{videoMode ? '返回 3D 交互' : '18s 有声片'}</span>
+          </button>
+          <a
+            href={`https://ui.yiyuworks.com/examples/yiyu-craft-island/?craft=${craft}`}
+            target="_blank"
+            rel="noreferrer"
+            className="px-2.5 py-1 rounded-full bg-white border border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:border-zinc-400 font-medium"
+          >
+            独立全屏体验 ↗
+          </a>
+        </div>
+      </div>
+
+      <div className="flex-1 min-h-[340px] rounded-2xl border border-zinc-200 overflow-hidden bg-zinc-900 shadow-inner">
+        {videoMode ? (
+          <video
+            src="/examples/yiyu-craft-3d-demo-web.mp4"
+            poster="/previews/craft-woodblock.jpg"
+            controls
+            autoPlay
+            playsInline
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <iframe
+            key={craft}
+            src={`/examples/yiyu-craft-island/?craft=${craft}`}
+            title={`一鱼海岛工坊 3D 交互展台 (${craft})`}
+            className="w-full h-full min-h-[340px] border-0"
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const WorkbenchRenderer: React.FC<{ caseId: string }> = ({ caseId }) => {
   switch (caseId) {
     case 'anti-slop-lab':
@@ -713,6 +797,8 @@ export const WorkbenchRenderer: React.FC<{ caseId: string }> = ({ caseId }) => {
       return <MotionStoryboardWorkbench />;
     case 'cover-lab':
       return <CoverComposerWorkbench />;
+    case 'craft-3d-lab':
+      return <Craft3DWorkbench />;
     default:
       return <AntiSlopWorkbench />;
   }

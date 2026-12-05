@@ -4,7 +4,7 @@ export interface FlagshipSkill {
   name: string;
   title: string;
   tagline: string;
-  category: '视觉重构' | '商业转化' | '交互工程' | '推广与验收';
+  category: '视觉重构' | '商业转化' | '交互工程' | '推广与验收' | '3D 微缩';
   installCmd: string;
   beforeTitle: string;
   beforeDesc: string;
@@ -22,7 +22,7 @@ export interface UiCaseItem {
   num: string;
   skillName: string;
   title: string;
-  category: '视觉重构' | '交互工程' | '商业转化' | '推广与验收';
+  category: '视觉重构' | '交互工程' | '商业转化' | '推广与验收' | '3D 微缩';
   mode: 'demo' | 'script';
   modeLabel: string;
   runtimeNote?: string;
@@ -119,27 +119,27 @@ description: Production-grade streaming UI, smart auto-scroll, calm waiting stat
     id: 'yiyu-motion-launch',
     num: '04',
     name: 'yiyu-motion-launch',
-    title: '15 秒无声产品宣传片引擎',
-    tagline: '内置 Playwright 导演录屏 + FFmpeg 摄影棚合成脚本，自动给任意网页录出 9:16 / 16:9 高清宣传片（非纯文字建议）。',
+    title: '产品上线全套宣发工坊 (v3)',
+    tagline: '丢一个产品网址，自动录屏并导出 16:9 3D 电影片、9:16 有声/无声竖屏、小红书 3:4 四联套图与 README GIF。',
     category: '推广与验收',
     installCmd: 'npx skills add yiyu-works/skills --skill yiyu-motion-launch',
     beforeTitle: '传统硬拍推广',
-    beforeDesc: '对着镜头说话紧张卡壳、录屏画面模糊不清、剪辑软件调字幕花掉一整个周末。',
-    afterTitle: 'yiyu-motion-launch 脚本实跑后',
-    afterDesc: 'Playwright 曲线光标 + 点击波纹 + 局部镜头放大，FFmpeg 直接导出 9:16 竖屏 / 16:9 横屏 MP4 与 README GIF。',
+    beforeDesc: '对着镜头说话紧张卡壳、录屏画面模糊不清、剪辑软件调字幕配音花掉一整个周末。',
+    afterTitle: 'yiyu-motion-launch v3 实跑后',
+    afterDesc: 'Playwright 曲线光标 + 3D 透视拉幕 + 48kHz 立体声配乐与可选 edge-tts 口播，四套交付物一次出齐。',
     rules: [
-      '先运行 inspect-page.mjs 侦察真实按钮坐标，再写 0-3s 痛点钩子 → 3-12s 一镜变身 → 12-15s 品牌尾帧的 JSON 分镜。',
-      '本地安装 Node + Playwright + FFmpeg 后执行 render-video.mjs，自动生成带 18% 底部安全区的 9:16 竖屏与 16:9 横屏 MP4。',
-      '每条成片必须过 check-frames.mjs 四格抽帧验片，确认中文字体、圆角画框与安全区无遮挡再发布。',
+      '先运行 inspect-page.mjs 侦察真实按钮坐标，再编写分幕 JSON 分镜与 3 套工艺视觉模板（editorial-paper / obsidian-keynote / swiss-bento）。',
+      '本地安装 Node + Playwright + FFmpeg 后执行 render-video.mjs，自动生成带 18% 底部安全区的 9:16 竖屏、16:9 横屏 MP4、3:4 套图与 GIF。',
+      '每条成片必须过 check-frames.mjs 四格抽帧验片，确认中文字体、圆角画框、音画同步与安全区无遮挡再发布。',
     ],
     skillExcerpt: `---
 name: yiyu-motion-launch
-description: Automated Playwright + FFmpeg product launch video director. Exports 16:9 (1080p), 9:16 (with 18% bottom safe zone), and optimized GIFs.
+description: v3 Product Launch Studio. Exports 16:9 (1080p) cinema demo, 9:16 vertical video (with optional edge-tts), 3:4 XHS carousel, and README GIF.
 ---
 1. node scripts/inspect-page.mjs <url> --out inspect.json
-2. node scripts/render-video.mjs storyboard.json --formats 16:9,9:16,gif --sfx
+2. node scripts/render-video.mjs storyboard.json --style editorial-paper --formats 16:9,9:16,gif --sfx
 3. node scripts/check-frames.mjs output/*-9x16.mp4`,
-    bookGuideLabel: '在 GitHub 查看脚本引擎与实跑参数',
+    bookGuideLabel: '在 GitHub 查看 v3 演示片与全套脚本',
     bookUrl: 'https://github.com/yiyu-works/skills/tree/main/skills/yiyu-motion-launch',
   },
   {
@@ -195,6 +195,33 @@ description: Mandatory real-browser visual & network verification across desktop
 3. DUAL VIEWPORT CHECK: Inspect both 1280x800 and 390x844 for horizontal overflow, clipping, and contrast.`,
     bookGuideLabel: '配套工具：搭配前端交互指南与上线清单使用',
     bookUrl: 'https://book.yiyuworks.com',
+  },
+  {
+    id: 'yiyu-craft-3d',
+    num: '07',
+    name: 'yiyu-craft-3d',
+    title: '3D 手工微缩创作工坊',
+    tagline: '4 种手工材质工艺（木艺/卡纸/纸雕/黏土）× 9 套策展色板 × 全离线 Three.js，一次建景输出交互 3D 展台、有声宣传片与小红书套图。',
+    category: '3D 微缩',
+    installCmd: 'npx skills add yiyu-works/yiyu-craft-3d',
+    beforeTitle: '传统 3D 与视频痛点',
+    beforeDesc: '依赖公网 CDN、AI 生图与手工剪辑拼接，断网打不开、不同工艺要重建模 4 次，多端画幅适配繁琐。',
+    afterTitle: 'yiyu-craft-3d 一键出片后',
+    afterDesc: '内置离线 Three.js r187 与程序化立体声配乐，一条命令自动完成双端 WebGL QA、4 张 3:4 套图与 16:9 / 9:16 有声成片。',
+    rules: [
+      '一景四工艺实时切换：纯代码即可驱动 cardstock / papercut / clay / woodblock 四套纹理与灯光，无需重新建模。',
+      '全离线零外部 API 依赖：内置 Three.js r187 与 synth_bgm.py 48kHz 立体声配乐引擎，本地 Chromium 离线即跑。',
+      '双端 WebGL 像素方差验收：studio_build.py 自动校验 1280×800 与 390×844 零报错、零溢出与非白屏后批量导出全套物料。',
+    ],
+    skillExcerpt: `---
+name: yiyu-craft-3d
+description: Offline-first 3D handcrafted miniature studio with 4 craft styles (cardstock, papercut, clay, woodblock) and full WebGL/Poster/Video pipeline.
+---
+1. uv run python scripts/scaffold.py ./examples/my-island --craft woodblock --theme yiyu-paper
+2. uv run --with playwright --with pillow --with numpy python scripts/studio_build.py ./examples/my-island --exports qa,posters,video16x9,video9x16,gif`,
+    bookGuideLabel: '打开 GitHub 仓库与 1080p 演示片',
+    bookUrl: 'https://github.com/yiyu-works/yiyu-craft-3d',
+    interactiveDemo: true,
   },
 ];
 
@@ -259,17 +286,17 @@ export const WORKBENCH_CASES: UiCaseItem[] = [
     id: 'motion-lab',
     num: '05',
     skillName: 'yiyu-motion-launch',
-    title: '15 秒无声宣传片分镜预览器',
+    title: '产品上线宣发分镜预览器 (v3)',
     category: '推广与验收',
     mode: 'script',
-    modeLabel: '含本地实跑引擎',
+    modeLabel: '含 v3 有声/套图引擎',
     runtimeNote:
-      '当前弹窗为分镜与安全区模拟；若需实际录出 16:9 / 9:16 MP4 与 GIF，请按 yiyu-motion-launch 文档在本地搭配 Node + Playwright + FFmpeg 运行。',
-    desc: '预览 9:16 小红书竖屏（底部 18% 安全区）与 16:9 X 横屏三段节奏，配套本地可跑视频脚本。',
+      '当前弹窗为分镜与安全区模拟；若需实际录出 16:9 / 9:16 有声 MP4、3:4 小红书套图与 GIF，请在本地搭配 Node + Playwright + FFmpeg 运行 yiyu-motion-launch v3。',
+    desc: '预览 9:16 小红书竖屏（底部 18% 安全区）与 16:9 横屏三段节奏，配套本地 48kHz 立体声合成与口播脚本。',
     image: '/covers/cover-02.jpg',
-    takeaway: '页面负责看清分镜节奏，本地安装 yiyu-motion-launch 脚本即可真导出高清 MP4',
+    takeaway: '页面负责看清分镜节奏，本地运行 yiyu-motion-launch v3 一次导出全套上线视频与套图',
     prompt:
-      '运行 yiyu-motion-launch 的 inspect-page.mjs 与 render-video.mjs，对目标网页自动录屏并导出含 18% 底部安全区的 9:16 与 16:9 MP4。',
+      '运行 yiyu-motion-launch 的 inspect-page.mjs 与 render-video.mjs，自动录制目标网页前后对比并导出 16:9 / 9:16 有声片、小红书 3:4 四联套图与 GIF。',
   },
   {
     id: 'cover-lab',
@@ -284,5 +311,19 @@ export const WORKBENCH_CASES: UiCaseItem[] = [
     takeaway: '生图绝对不带字，左侧 40% 留暗角负空间交给前端叠加锐利文字',
     prompt:
       'AI 生图 Prompt 严禁包含任何文字与数字，主体 3D 隐喻放在右侧 60%，左侧留暗调负空间；前端用渐变遮罩叠放章节角标与标题，图片压至 1200px 宽与 100KB 以内。',
+  },
+  {
+    id: 'craft-3d-lab',
+    num: '07',
+    skillName: 'yiyu-craft-3d',
+    title: '3D 手工微缩岛实时切换台',
+    category: '3D 微缩',
+    mode: 'demo',
+    modeLabel: '真 3D 实时交互',
+    desc: '直接操作线上 Three.js《一鱼海岛工坊》：现场切换榫卯木艺、水彩卡纸、镂空纸雕、黏土毛毡四工艺，或一键播放 18 秒有声演示片。',
+    image: '/previews/craft-woodblock.jpg',
+    takeaway: '全离线 Three.js + 四套手工工艺引擎，一次建景衍生交互 3D 展台、双画幅视频与小红书套图',
+    prompt:
+      '使用 yiyu-craft-3d 的 scaffold.py 与 studio_build.py，零外网 CDN 构建可交互 3D 微缩场景并自动导出 3:4 套图、48kHz 立体声配乐与 16:9 / 9:16 MP4。',
   },
 ];

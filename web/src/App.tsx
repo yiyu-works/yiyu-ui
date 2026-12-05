@@ -29,7 +29,7 @@ import { WorkbenchMiniPreview } from './components/WorkbenchMiniPreviews';
 type MainTab = 'skills' | 'gallery';
 type CaseFilter = 'all' | UiCaseItem['category'];
 
-const DEFAULT_UI_TITLE = '一鱼 UI · YIYU® — 6 个实战 Agent Skills × 交互演示实验室';
+const DEFAULT_UI_TITLE = '一鱼 UI · YIYU® — 7 个实战 Agent Skills × 交互演示实验室';
 
 function resolveUiRouteFromLocation(): {
   tab: MainTab;
@@ -198,7 +198,7 @@ export function App() {
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-600 max-w-2xl leading-relaxed">
-            拒绝空洞口号与廉价紫蓝渐变。6 个专治 AI 写网页<strong>「丑、卡、难上线」</strong>的硬核实战 Skills——内置完整设计 Token、反模式黑名单与真浏览器验收清单。
+            拒绝空洞口号与廉价紫蓝渐变。7 个专治 AI 写网页<strong>「丑、卡、难上线」</strong>与 3D 宣发微缩创作的硬核实战 Skills——内置完整设计 Token、反模式黑名单与真浏览器验收清单。
           </p>
 
           {/* Master Install Bar */}
@@ -321,7 +321,7 @@ export function App() {
           <section className="space-y-8 pb-20">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                {(['all', '视觉重构', '交互工程', '商业转化', '推广与验收'] as const).map(
+                {(['all', '视觉重构', '交互工程', '商业转化', '推广与验收', '3D 微缩'] as const).map(
                   (cat) => (
                     <button
                       key={cat}

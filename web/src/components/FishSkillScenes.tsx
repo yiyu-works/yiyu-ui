@@ -148,6 +148,42 @@ export const FishSkillScene: React.FC<{ skillId: string; className?: string }> =
         </svg>
       );
 
+    case 'yiyu-craft-3d':
+      return (
+        <svg className={className} viewBox="0 0 260 116" fill="none" aria-hidden="true">
+          <MiniFish x={18} y={40} scale={0.95} />
+          {/* Isometric 3D craft island slab */}
+          <g className="animate-skill-float" transform="translate(116, 16)">
+            <path
+              d="M64 14L118 36L64 58L10 36L64 14Z"
+              fill="#FDE68A"
+              stroke="#18181B"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M10 36L64 58V74L10 52V36Z"
+              fill="#FFFFFF"
+              stroke="#18181B"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M118 36L64 58V74L118 52V36Z"
+              fill="#E7E5E4"
+              stroke="#18181B"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* Miniature cabin + lighthouse */}
+            <rect x="44" y="22" width="22" height="16" rx="2" fill="#FFFFFF" stroke="#18181B" strokeWidth="1.6" />
+            <path d="M40 23L55 12L70 23H40Z" fill="#F59E0B" stroke="#18181B" strokeWidth="1.6" strokeLinejoin="round" />
+            <rect x="80" y="16" width="11" height="24" rx="2" fill="#FFFFFF" stroke="#18181B" strokeWidth="1.6" />
+            <circle cx="85.5" cy="14" r="4" fill="#FDE68A" stroke="#18181B" strokeWidth="1.4" />
+          </g>
+        </svg>
+      );
+
     case 'yiyu-browser-qa':
     default:
       return (

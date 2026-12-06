@@ -192,32 +192,39 @@ export const WorkbenchMiniPreview: React.FC<{ caseId: string }> = ({ caseId }) =
     case 'cover-lab':
     default:
       return (
-        <div className="w-full h-full bg-[#161513] p-3 relative overflow-hidden flex flex-col justify-between">
-          <img
-            src="/covers/cover-01.jpg"
-            alt="3D 精装封面底图"
-            className="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
-          {/* 40% Safe Zone dashed divider */}
-          <div className="absolute inset-y-0 left-[44%] border-l border-dashed border-amber-300/70" />
-
-          <div className="relative z-10 flex items-center text-[8px] font-mono">
-            <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-300/40">
-              左侧 40% 暗角叠字
+        <div className="w-full h-full bg-[#F7F5EE] p-3 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[9px] font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">
+              左侧 40% 安全区
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
+              &lt; 100 KB · WebP
             </span>
           </div>
 
-          <div className="relative z-10 flex items-end justify-between gap-2">
-            <div className="max-w-[44%] space-y-1">
-              <div className="text-[10px] font-bold text-white leading-tight">
-                前端叠字零错别字
+          <div className="rounded-xl bg-white border-[1.5px] border-zinc-900 p-2 grid grid-cols-12 gap-2 items-stretch my-auto">
+            <div className="col-span-5 rounded-lg bg-[#141311] text-white p-2 flex flex-col justify-between relative">
+              <div className="text-[7px] font-mono text-amber-300">SAFE 40%</div>
+              <div className="space-y-1">
+                <div className="text-[9px] font-bold leading-tight">前端叠字</div>
+                <div className="h-1 w-4/5 rounded bg-amber-300/80" />
+                <div className="h-1 w-3/5 rounded bg-white/35" />
               </div>
-              <div className="text-[8px] font-mono text-amber-300">&lt; 100 KB · WebP/JPG</div>
+              <div className="text-[7px] font-mono text-zinc-400">零错别字</div>
             </div>
-            <span className="px-1.5 py-0.5 rounded bg-black/55 text-zinc-200 text-[8px] font-mono backdrop-blur-xs">
-              纯画面无字
-            </span>
+
+            <div className="col-span-7 rounded-lg bg-[#F7F5EE] border border-zinc-200 p-2 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-[7px] font-mono text-zinc-500">
+                <span>RIGHT 60%</span>
+                <span className="text-zinc-900 font-bold">纯画面无字</span>
+              </div>
+              <div className="flex items-end gap-1.5 my-1">
+                <div className="h-6 flex-1 rounded bg-stone-200 border border-zinc-300" />
+                <div className="h-8 flex-1 rounded bg-amber-200/80 border border-amber-400" />
+                <div className="h-10 flex-1 rounded bg-zinc-900" />
+              </div>
+              <div className="text-[7px] font-mono text-zinc-500">1200×630 · 0644</div>
+            </div>
           </div>
         </div>
       );

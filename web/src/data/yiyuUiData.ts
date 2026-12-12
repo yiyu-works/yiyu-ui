@@ -4,7 +4,7 @@ export interface FlagshipSkill {
   name: string;
   title: string;
   tagline: string;
-  category: '视觉重构' | '商业转化' | '交互工程' | '推广与验收' | '3D 微缩';
+  category: '视觉重构' | '推广与验收' | '3D 微缩';
   installCmd: string;
   beforeTitle: string;
   beforeDesc: string;
@@ -22,7 +22,7 @@ export interface UiCaseItem {
   num: string;
   skillName: string;
   title: string;
-  category: '视觉重构' | '交互工程' | '商业转化' | '推广与验收' | '3D 微缩';
+  category: '视觉重构' | '推广与验收' | '3D 微缩';
   mode: 'demo' | 'script';
   modeLabel: string;
   runtimeNote?: string;
@@ -62,62 +62,8 @@ description: Strip generic "AI slop" gradients and cramped layouts; apply one of
     interactiveDemo: true,
   },
   {
-    id: 'yiyu-saas-landing',
-    num: '02',
-    name: 'yiyu-saas-landing',
-    title: '落地页结构与支付审核自查',
-    tagline: '整理独立产品常见的转化卡点与 Creem / Stripe 审核避坑项，内置清晰定价、付费墙与合规条款结构。',
-    category: '商业转化',
-    installCmd: 'npx skills add yiyu-works/skills --skill yiyu-saas-landing',
-    beforeTitle: '容易踩坑的写法',
-    beforeDesc: '空洞的“下一代 AI 平台”口号、找不到定价、混入接单/合作文案导致支付审核被拒。',
-    afterTitle: 'yiyu-saas-landing 约束后',
-    afterDesc: '首屏直观演示 + 透明买断与边界说明 + 软付费墙 + 完整 Terms/Privacy/一致客服邮箱。',
-    rules: [
-      '首屏黄金 5 秒规则：用一句话说清“帮谁解决什么问题”，并直接放可体验的产品交互预览，不写空泛口号。',
-      '支付审核自查：如果是自助数字产品/SaaS，全站不要混入“定制开发、外包、咨询合作”字样，降低被 MoR 归类为外包服务拒审的风险。',
-      '必备 3 件套：真实可用的定价与退款边界说明 + 页脚可点击的 Privacy Policy / Terms of Service + 与支付后台一致的 Support Email。',
-    ],
-    skillExcerpt: `---
-name: yiyu-saas-landing
-description: Structure self-serve SaaS landing pages and pre-check common Creem/Lemon Squeezy/Stripe review criteria.
----
-1. HERO: Specific value prop + interactive product preview above the fold.
-2. COMPLIANCE GUARD: Never mix agency/custom-work/consulting copy into self-serve SaaS sites.
-3. REQUIRED FOOTER: Transparent pricing & delivery scope, accessible Terms & Privacy modals/routes, and matching Support Email.`,
-    bookGuideLabel: '配套深读：拆解 02《一个人做收费网站怎么接支付》',
-    bookUrl: 'https://book.yiyuworks.com/guide/payment-for-indie',
-  },
-  {
-    id: 'yiyu-ai-ux',
-    num: '03',
-    name: 'yiyu-ai-ux',
-    title: 'AI 产品交互体验工程',
-    tagline: '解决 AI 对话打字闪烁、抢用户滚动条、15 秒干转圈和断网丢字 4 大真实体验灾难。',
-    category: '交互工程',
-    installCmd: 'npx skills add yiyu-works/skills --skill yiyu-ai-ux',
-    beforeTitle: '新手接接口的常见写法',
-    beforeDesc: '每收到 2 个字就全量重排 Markdown、强行拉回底部、断网直接清空屏幕报红字 Error。',
-    afterTitle: 'yiyu-ai-ux 约束后',
-    afterDesc: 'rAF 帧级缓冲丝滑上屏、用户上滑即停自动滚动、3 阶段进度文案、断网保留已生成内容并支持续写。',
-    rules: [
-      '把“收到的原始流”和“屏幕打字展示”解耦：用 30ms/rAF 缓冲消费 chunk，彻底消除未闭合代码块导致的跳变闪烁。',
-      '不抢鼠标控制权：仅当用户停在距底部 80px 内时才自动滚动，用户一旦向上滑动立即让出控制权。',
-      '优雅降级：超过 1.5s 无首字展示阶段文案；中途断网保留已生成文字，并提供「从断点继续生成」按钮。',
-    ],
-    skillExcerpt: `---
-name: yiyu-ai-ux
-description: Production-grade streaming UI, smart auto-scroll, calm waiting states, and network-drop recovery for AI apps.
----
-1. SMOOTH STREAMING: Buffer SSE chunks via requestAnimationFrame / 30ms tick; lock historical messages from re-parsing.
-2. SMART SCROLL: Auto-scroll only when distanceFromBottom < 80px; pause immediately on user scroll-up.
-3. RESILIENCE: Show phased status after 1.5s TTFT; preserve partial output on AbortError with a Resume CTA.`,
-    bookGuideLabel: '配套深读：第 02 章《让 AI 对话框像 ChatGPT 一样丝滑》',
-    bookUrl: 'https://book.yiyuworks.com/guide/smooth-typing',
-  },
-  {
     id: 'yiyu-motion-launch',
-    num: '04',
+    num: '02',
     name: 'yiyu-motion-launch',
     title: '产品上线全套宣发工坊 (v3)',
     tagline: '丢一个产品网址，自动录屏并导出 16:9 3D 电影片、9:16 有声/无声竖屏、小红书 3:4 四联套图与 README GIF。',
@@ -143,62 +89,8 @@ description: v3 Product Launch Studio. Exports 16:9 (1080p) cinema demo, 9:16 ve
     bookUrl: 'https://github.com/yiyu-works/skills/tree/main/skills/yiyu-motion-launch',
   },
   {
-    id: 'yiyu-cover-craft',
-    num: '05',
-    name: 'yiyu-cover-craft',
-    title: '系列精装封面流水线',
-    tagline: '解决文章与产品封面画风杂乱、AI 生图写错字问题，锁定全站一致的博物馆级视觉质感。',
-    category: '视觉重构',
-    installCmd: 'npx skills add yiyu-works/skills --skill yiyu-cover-craft',
-    beforeTitle: '常见生图翻车',
-    beforeDesc: '每篇文章封面风格各异像拼盘，让 AI 直接在图里写汉字导致字体扭曲乱码，改标题还得重新出图。',
-    afterTitle: 'yiyu-cover-craft 约束后',
-    afterDesc: '统一画风无文字纯画面 + 左侧 40% 暗角留白 + 前端叠字排版 + sips 自动压到 100KB 以内秒开。',
-    rules: [
-      '生图绝对不带字：Prompt 必须严格声明 NO text, NO letters, NO watermarks，标题与角标全部交给前端 HTML/CSS 叠加。',
-      '构图留白规则：主体雕塑/隐喻物放在右侧 60%，左侧与左下角留出暗调负空间，配合渐变遮罩保证标题 100% 清晰。',
-      '上线压缩规范：生成原图后必须执行尺寸约束与压缩（宽 ≤ 1200px，体积 < 120KB，权限 644），避免官网首屏加载卡顿。',
-    ],
-    skillExcerpt: `---
-name: yiyu-cover-craft
-description: Generate cohesive, text-free studio book & product covers with left-side negative space, CSS scrim typography, and web compression.
----
-1. TEXT-FREE RULE: Strictly enforce zero text/numbers in generated images; render titles via frontend CSS scrim overlays.
-2. COMPOSITION: Place hero 3D object on right 60%; reserve dark negative space on left/bottom-left for crisp legibility.
-3. WEB OPTIMIZATION: Resize to max 1200px width, compress < 120KB, and ensure 0644 file permissions before deploy.`,
-    bookGuideLabel: '效果实景：查看一鱼手册《第 01–03 章 3D 精装封面》',
-    bookUrl: 'https://book.yiyuworks.com',
-  },
-  {
-    id: 'yiyu-browser-qa',
-    num: '06',
-    name: 'yiyu-browser-qa',
-    title: '真浏览器双视口视觉验收',
-    tagline: '防止 AI “嘴上说改好了”，上线后却出现图片 403、文字糊成一团或手机端横向溢出。',
-    category: '推广与验收',
-    installCmd: 'npx skills add yiyu-works/skills --skill yiyu-browser-qa',
-    beforeTitle: '只看构建通过的盲区',
-    beforeDesc: '本地 npm run build 绿了就直接部署，结果线上截图文件权限 0600 返回 403、手机端按钮挤换行。',
-    afterTitle: 'yiyu-browser-qa 约束后',
-    afterDesc: '真浏览器打开桌面(1280px)与手机(390px)双视口，逐一验证零报错、图片 naturalWidth > 0 与无横向溢出。',
-    rules: [
-      '代码编译通过 ≠ 页面可用：任何视觉或静态资源改动，必须用真实浏览器加载 `networkidle` 并检查实际渲染截图。',
-      '静态资源硬检查：自动校验所有 `<img>` 的 HTTP 状态为 200 且 `naturalWidth > 0`，上线前排查 0600 权限导致的 403。',
-      '双断点布局检查：同时验证桌面 1280×800 与手机 390×844，确认导航不折行、无横向滚动条、弹窗可正常关闭。',
-    ],
-    skillExcerpt: `---
-name: yiyu-browser-qa
-description: Mandatory real-browser visual & network verification across desktop (1280x800) and mobile (390x844) before declaring frontend work done.
----
-1. NEVER TRUST BUILD ALONE: Open target URL in a real browser and wait for networkidle.
-2. ASSET INTEGRITY: Assert zero console errors, zero failed requests (no 403/404), and every <img> has complete && naturalWidth > 0.
-3. DUAL VIEWPORT CHECK: Inspect both 1280x800 and 390x844 for horizontal overflow, clipping, and contrast.`,
-    bookGuideLabel: '配套工具：搭配前端交互指南与上线清单使用',
-    bookUrl: 'https://book.yiyuworks.com',
-  },
-  {
     id: 'yiyu-craft-3d',
-    num: '07',
+    num: '03',
     name: 'yiyu-craft-3d',
     title: '3D 手工微缩创作工坊',
     tagline: '4 种手工材质工艺（木艺/卡纸/纸雕/黏土）× 9 套策展色板 × 全离线 Three.js，一次建景输出交互 3D 展台、有声宣传片与小红书套图。',
@@ -241,50 +133,8 @@ export const WORKBENCH_CASES: UiCaseItem[] = [
       '去掉默认紫蓝渐变与发光阴影，改用暖白方格纸 (#fcfbf7) 或黑曜石 (#12110f) 底色，卡片统一使用 1px 细边框和 p-6 内边距，只保留 1 个高对比主行动按钮。',
   },
   {
-    id: 'streaming-lab',
-    num: '02',
-    skillName: 'yiyu-ai-ux',
-    title: '丝滑 AI 流式对话工作台',
-    category: '交互工程',
-    mode: 'demo',
-    modeLabel: '在线交互模拟',
-    desc: '模拟对比裸调 setState 闪烁与 rAF 缓冲上屏，测试“模拟断网 → 保留字数并断点续写”。',
-    image: '/covers/cover-02.jpg',
-    takeaway: '网络断掉绝不清空屏幕，保留已生成内容并提供续写按钮',
-    prompt:
-      '把 SSE 收到的原始 chunk 与屏幕逐字渲染解耦，使用 requestAnimationFrame 缓冲上屏；仅在距底部 <80px 时自动滚屏；断网时保留已生成文字并提供从断点续写按钮。',
-  },
-  {
-    id: 'paywall-lab',
-    num: '03',
-    skillName: 'yiyu-saas-landing',
-    title: 'SaaS 定价与支付审核自查台',
-    category: '商业转化',
-    mode: 'demo',
-    modeLabel: '在线交互模拟',
-    desc: '预览中文买断与海外定价展示方式、服务端截断付费墙结构，以及 Creem / Stripe 常见审核自查清单。',
-    image: '/covers/cover-03.jpg',
-    takeaway: '严格区分自助产品与外包文案，页脚带齐条款、隐私和一致支持邮箱',
-    prompt:
-      '在长文关键处设置服务端校验的软付费墙，定价卡片写清交付范围、买断口径与退款边界，并在页脚提供可点击的 Terms、Privacy 与一致的 Support Email。',
-  },
-  {
-    id: 'waiting-lab',
-    num: '04',
-    skillName: 'yiyu-ai-ux',
-    title: 'AI 等待体验与骨架屏实验室',
-    category: '交互工程',
-    mode: 'demo',
-    modeLabel: '在线交互模拟',
-    desc: '8 秒等待体验对比：干转圈 Loading vs 3 阶段进度文案 + 呼吸骨架屏占位。',
-    image: '/previews/ui-focus.png',
-    takeaway: '超过 1.5 秒无首字时，用阶段进度提示 + 骨架占位减少用户误以为卡死离开',
-    prompt:
-      '对于耗时 5~15 秒的 AI 任务，用「理解上下文 → 构思结构 → 精细排版」3 阶段文案替代纯转圈图标，并用等比例骨架屏提前撑住高度，任务完成时同步更新标签页标题。',
-  },
-  {
     id: 'motion-lab',
-    num: '05',
+    num: '02',
     skillName: 'yiyu-motion-launch',
     title: '产品上线宣发分镜预览器 (v3)',
     category: '推广与验收',
@@ -299,22 +149,8 @@ export const WORKBENCH_CASES: UiCaseItem[] = [
       '运行 yiyu-motion-launch 的 inspect-page.mjs 与 render-video.mjs，自动录制目标网页前后对比并导出 16:9 / 9:16 有声片、小红书 3:4 四联套图与 GIF。',
   },
   {
-    id: 'cover-lab',
-    num: '06',
-    skillName: 'yiyu-cover-craft',
-    title: '精装封面与安全区排版器',
-    category: '视觉重构',
-    mode: 'demo',
-    modeLabel: '在线交互模拟',
-    desc: '演示如何在 3D 纯画面底图上改标题、调左侧暗角遮罩浓度，理解“生图无字 + 前端叠字”工作流。',
-    image: '/covers/cover-01.jpg',
-    takeaway: '生图绝对不带字，左侧 40% 留暗角负空间交给前端叠加锐利文字',
-    prompt:
-      'AI 生图 Prompt 严禁包含任何文字与数字，主体 3D 隐喻放在右侧 60%，左侧留暗调负空间；前端用渐变遮罩叠放章节角标与标题，图片压至 1200px 宽与 100KB 以内。',
-  },
-  {
     id: 'craft-3d-lab',
-    num: '07',
+    num: '03',
     skillName: 'yiyu-craft-3d',
     title: '3D 手工微缩岛实时切换台',
     category: '3D 微缩',
